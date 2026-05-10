@@ -1,103 +1,265 @@
-# Energy Tracker
+# Smart Energy Tracker
 
-A web-based application for tracking and managing energy consumption data.
+A modern web application for tracking, monitoring, and optimizing your energy consumption with real-time analytics.
 
 ## Overview
 
-Energy Tracker is a PHP-based web application that allows users to log, monitor, and analyze their energy usage. The application includes user authentication, data visualization, and reporting features.
+Smart Energy Tracker is a PHP-based web application that empowers users to log, monitor, and analyze their energy usage. The platform provides user authentication, interactive dashboards, detailed reports, and personalized energy-saving tips.
 
 ## Features
 
-- **User Authentication**: Secure login and registration system
-- **Dashboard**: View energy consumption overview
-- **Data Entry**: Add and manage energy usage data
-- **Reports**: Generate and view energy consumption reports
-- **Session Management**: Secure user session handling
+- **User Authentication**: Secure registration and login system
+- **Dashboard**: Real-time energy consumption overview with interactive charts
+- **Data Entry**: Simple form to log energy usage by appliance
+- **Analytics**: View usage patterns with line and bar charts
+- **Reports**: Comprehensive monthly and appliance-based reports
+- **Energy Tips**: Personalized energy-saving recommendations
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
+- **Session Management**: Secure session handling with logout functionality
 
 ## Requirements
 
-- PHP 7.0 or higher
-- Apache Web Server
-- SQLite database support
-- Web browser (Chrome, Firefox, Safari, Edge)
+- **PHP**: 7.0 or higher
+- **Browser**: Modern web browser (Chrome, Firefox, Safari, Edge)
+- **No Database Setup Required**: Uses built-in JSON file storage
 
-## Installation
+## Quick Start
 
-### Option 1: Using XAMPP (Recommended)
+### Using PHP Built-in Server (Easiest)
 
-1. Download and install [XAMPP](https://www.apachefriends.org/)
-2. Copy the `energy-tracker` folder to `C:\xampp\htdocs\`
-3. Start Apache from XAMPP Control Panel
-4. Open your browser and navigate to `http://localhost/energy-tracker/`
+1. Navigate to the project directory:
+   ```bash
+   cd energy-tracker
+   ```
 
-### Option 2: Manual Apache Setup
+2. Start the PHP development server:
+   ```bash
+   php -S localhost:8000
+   ```
 
-1. Copy the `energy-tracker` folder to your Apache `htdocs` directory
-2. Start Apache service
-3. Access the application via your web server
+3. Open your browser and go to:
+   ```
+   http://localhost:8000
+   ```
 
-## Usage
+### Using XAMPP
 
-1. **Register**: Create a new account on the registration page
-2. **Login**: Sign in with your credentials
-3. **Dashboard**: View your energy consumption summary
-4. **Add Data**: Enter energy usage information
-5. **Reports**: Generate and view detailed reports
-6. **Logout**: Securely log out when finished
+1. Copy the `energy-tracker` folder to `C:\xampp\htdocs\`
+2. Start Apache from XAMPP Control Panel
+3. Navigate to `http://localhost/energy-tracker/`
 
-## File Structure
+## Usage Guide
+
+### First Time Setup
+1. The app automatically initializes the data storage on first run
+2. No manual database setup required
+
+### User Registration
+1. Click "Get Started" on the homepage
+2. Enter your name, email, and password
+3. Click "Register" to create your account
+
+### Adding Energy Data
+1. Login to your account
+2. Navigate to "Add Data" from the sidebar
+3. Select an appliance, enter energy consumption, and optional notes
+4. Click "Add Entry"
+
+### Viewing Dashboard
+1. Access the Dashboard to see your energy consumption summary
+2. View weekly consumption charts
+3. See energy usage breakdown by appliance
+
+### Generating Reports
+1. Go to the Reports section
+2. View monthly consumption trends
+3. Analyze energy usage by appliance with pie charts
+
+### Energy Tips
+1. Visit the Energy Tips page for personalized recommendations
+2. Get tips on reducing consumption
+3. Learn about efficient appliance usage
+
+## Project Structure
 
 ```
 energy-tracker/
-├── index.php          # Application entry point
-├── login.php          # Login page
-├── register.php       # Registration page
-├── dashboard.php      # Main dashboard
-├── add_data.php       # Data entry form
-├── reports.php        # Reports page
-├── logout.php         # Logout handler
-├── auth.php           # Authentication checks
-├── db.php             # Database connection
-├── database.sqlite    # SQLite database file
+├── index.php              # Homepage
+├── login.php              # Login page
+├── register.php           # Registration page
+├── dashboard.php          # Energy consumption dashboard
+├── add_data.php           # Energy data entry form
+├── reports.php            # Analytics and reports
+├── tips.php               # Energy-saving tips
+├── logout.php             # Logout handler
+├── auth.php               # Authentication checks
+├── db.php                 # Database/Storage handler
 ├── assets/
-│   ├── style.css      # Styling
-│   └── script.js      # JavaScript functionality
-└── README.md          # This file
+│   ├── style.css          # Complete styling with CSS variables
+│   └── script.js          # All JavaScript functionality
+├── data/                  # JSON data storage (auto-created)
+│   ├── users.json         # User accounts
+│   └── energy_usage.json  # Energy consumption records
+├── image/                 # Images and icons
+└── README.md              # This file
 ```
 
-## Database
+## Data Storage
 
-The application uses SQLite for data storage. The database file (`database.sqlite`) is automatically created on first run.
+The application uses JSON files for data persistence. Data is stored in the `data/` directory:
 
-### Database Tables
+- **users.json**: User account information and credentials
+- **energy_usage.json**: Energy consumption records
 
-- **users**: Stores user account information
-- **energy_data**: Stores energy consumption records
+No external database installation is required - the system creates and manages these files automatically.
 
-## Security Features
+### Data Structure
 
-- Password hashing using PHP's password functions
-- Session-based authentication
-- SQL prepared statements to prevent injection attacks
-- Secure logout functionality
+**Users:**
+```json
+{
+  "id": 1,
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "hashed_password",
+  "created_at": "2026-05-10 12:00:00"
+}
+```
+
+**Energy Usage:**
+```json
+{
+  "id": 1,
+  "user_id": 1,
+  "date": "2026-05-10",
+  "appliance": "Air Conditioner",
+  "energy": 5.5,
+  "duration": "8 hours",
+  "notes": "Summer cooling",
+  "created_at": "2026-05-10 12:30:00"
+}
+```
+
+## Security
+
+- Password hashing using PHP's `password_hash()` function
+- Session-based authentication with secure cookies
+- Input validation and sanitization
+- Protected admin and user areas
+- Secure logout with session destruction
+
+## Design System
+
+The application uses a modern design system with:
+
+- **Color Scheme**: Green (#4CAF50) for primary actions, Blue (#2196F3) for secondary
+- **Typography**: System fonts for optimal performance
+- **Layout**: Flexible sidebar navigation on desktop, hamburger menu on mobile
+- **Spacing**: Consistent 8px base unit spacing
+- **Responsiveness**: Mobile-first approach with breakpoints at 480px, 768px, 1024px, 1440px
+
+## JavaScript Features
+
+All JavaScript is consolidated in `assets/script.js` and includes:
+
+- Mobile menu and sidebar toggle functionality
+- Interactive Chart.js visualizations
+- Responsive navigation handling
+- Event delegation for dynamic elements
+
+## Charts & Visualization
+
+The dashboard uses [Chart.js](https://www.chartjs.org/) for:
+
+- **Weekly Line Charts**: Track 7-day energy trends
+- **Monthly Bar Charts**: Compare monthly consumption
+- **Appliance Doughnut Charts**: See energy distribution by device
+- **Responsive Design**: Charts adapt to screen size
+
+## Browser Support
+
+- ✅ Chrome (latest)
+- ✅ Firefox (latest)
+- ✅ Safari (latest)
+- ✅ Edge (latest)
+- ⚠️ Internet Explorer (not supported)
 
 ## Troubleshooting
 
-### Apache Not Starting
-- Ensure port 80 is not in use by another application
-- Check Windows firewall settings
-- Verify Apache installation in XAMPP
-
-### Database Issues
-- Ensure SQLite support is enabled in PHP
-- Check file permissions for the `database.sqlite` file
-- Clear browser cache and cookies if experiencing login issues
-
 ### Page Not Loading
-- Verify the application is in the correct Apache directory
-- Check that Apache is running
-- Ensure PHP is properly configured
-- Clear browser cache
+- Verify PHP is installed: `php --version`
+- Check that the server is running: `php -S localhost:8000`
+- Clear browser cache (Ctrl+Shift+Delete)
+- Try a different browser
+
+### Login Issues
+- Clear browser cookies
+- Check that `data/users.json` exists
+- Verify your email and password are correct
+- Create a new account if password is forgotten
+
+### Data Not Saving
+- Verify `data/` directory is writable
+- Check that JSON files exist in the data directory
+- Ensure you're logged in before adding data
+
+### Charts Not Showing
+- Verify JavaScript is enabled in your browser
+- Check browser console for JavaScript errors (F12)
+- Ensure Chart.js library is loaded from CDN
+
+## Performance
+
+- Lightweight JSON-based storage (perfect for small to medium datasets)
+- No database server overhead
+- Fast file I/O operations
+- Optimized CSS with CSS variables
+- Minimal external dependencies (only Chart.js)
+
+## Future Enhancements
+
+- [ ] Export reports to PDF
+- [ ] Email daily/weekly summaries
+- [ ] Mobile app version
+- [ ] Advanced analytics with ML predictions
+- [ ] Dark mode
+- [ ] Multi-language support
+- [ ] Data backup and restore
+- [ ] Cloud synchronization
+
+## Contributing
+
+Feel free to modify and improve the application. Some areas for improvement:
+
+- Add email notifications
+- Implement data validation
+- Create admin dashboard
+- Add budget tracking
+- Integrate weather data for correlation
+
+## License
+
+Free to use and modify.
+
+## Support
+
+For issues or questions:
+1. Check the troubleshooting section above
+2. Review the code comments in each PHP file
+3. Check browser console (F12) for JavaScript errors
+
+## Credits
+
+- **Built with**: PHP, HTML, CSS, JavaScript
+- **Charts**: Chart.js library
+- **Design**: Custom design system with CSS variables
+- **Icons**: SVG icons throughout the application
+
+---
+
+**Last Updated**: May 10, 2026  
+**Version**: 1.0  
+**Status**: Production Ready
 
 ## Configuration
 

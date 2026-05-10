@@ -66,6 +66,16 @@ $recentEntries = $recentStmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Dashboard - Smart Energy Tracker</title>
     <link rel="stylesheet" href="assets/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Pass chart data to script.js
+        window.chartData = {
+            dates: <?php echo json_encode($dates); ?>,
+            weeklyValues: <?php echo json_encode($values); ?>,
+            applianceLabels: <?php echo json_encode($applianceLabels); ?>,
+            applianceValues: <?php echo json_encode($applianceValues); ?>
+        };
+    </script>
+    <script src="assets/script.js"></script>
 </head>
 <body class="has-sidebar">
     <!-- Mobile Header -->
@@ -238,103 +248,5 @@ $recentEntries = $recentStmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </main>
 
-    <script>
-        // Sidebar toggle
-        const sidebarToggle = document.getElementById('sidebarToggle');
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-
-        sidebarToggle.addEventListener('click', function() {
-            sidebar.classList.toggle('active');
-            sidebarOverlay.classList.toggle('active');
-        });
-
-        sidebarOverlay.addEventListener('click', function() {
-            sidebar.classList.remove('active');
-            sidebarOverlay.classList.remove('active');
-        });
-
-        // Weekly Chart
-        const weeklyCtx = document.getElementById('weeklyChart');
-        new Chart(weeklyCtx, {
-            type: 'line',
-            data: {
-                labels: <?php echo json_encode($dates); ?>,
-                datasets: [{
-                    label: 'Energy Usage (kWh)',
-                    data: <?php echo json_encode($values); ?>,
-                    borderColor: '#4CAF50',
-                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
-                    fill: true,
-                    tension: 0.4,
-                    borderWidth: 2,
-                    pointBackgroundColor: '#4CAF50',
-                    pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 5
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-
-        // Appliance Chart
-        const applianceCtx = document.getElementById('applianceChart');
-        new Chart(applianceCtx, {
-            type: 'bar',
-            data: {
-                labels: <?php echo json_encode($applianceLabels); ?>,
-                datasets: [{
-                    label: 'Energy Usage (kWh)',
-                    data: <?php echo json_encode($applianceValues); ?>,
-                    backgroundColor: '#2196F3',
-                    borderRadius: 4,
-                    barThickness: 40
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-    </script>
 </body>
 </html>

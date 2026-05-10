@@ -56,6 +56,16 @@ foreach ($applianceData as $row) {
     <title>Reports - Smart Energy Tracker</title>
     <link rel="stylesheet" href="assets/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Pass chart data to script.js
+        window.chartData = {
+            months: <?php echo json_encode($months); ?>,
+            monthlyValues: <?php echo json_encode($monthlyValues); ?>,
+            applianceLabels: <?php echo json_encode($applianceLabels); ?>,
+            applianceValues: <?php echo json_encode($applianceValues); ?>
+        };
+    </script>
+    <script src="assets/script.js"></script>
 </head>
 <body class="has-sidebar">
     <!-- Mobile Header -->
@@ -244,99 +254,5 @@ foreach ($applianceData as $row) {
         </div>
     </main>
 
-    <script>
-        // Sidebar toggle
-        const sidebarToggle = document.getElementById('sidebarToggle');
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-
-        sidebarToggle.addEventListener('click', function() {
-            sidebar.classList.toggle('active');
-            sidebarOverlay.classList.toggle('active');
-        });
-
-        sidebarOverlay.addEventListener('click', function() {
-            sidebar.classList.remove('active');
-            sidebarOverlay.classList.remove('active');
-        });
-
-        // Monthly Bar Chart
-        const monthlyCtx = document.getElementById('monthlyChart');
-        new Chart(monthlyCtx, {
-            type: 'bar',
-            data: {
-                labels: <?php echo json_encode($months); ?>,
-                datasets: [{
-                    label: 'Energy Usage (kWh)',
-                    data: <?php echo json_encode($monthlyValues); ?>,
-                    backgroundColor: '#4CAF50',
-                    borderRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-
-        // Appliance Doughnut Chart
-        const applianceCtx = document.getElementById('applianceChart');
-        const isMobile = window.innerWidth < 768;
-        new Chart(applianceCtx, {
-            type: 'doughnut',
-            data: {
-                labels: <?php echo json_encode($applianceLabels); ?>,
-                datasets: [{
-                    data: <?php echo json_encode($applianceValues); ?>,
-                    backgroundColor: [
-                        '#4CAF50',
-                        '#2196F3',
-                        '#FF9800',
-                        '#9C27B0',
-                        '#F44336',
-                        '#00BCD4',
-                        '#FFEB3B',
-                        '#795548',
-                        '#607D8B',
-                        '#E91E63'
-                    ]
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: isMobile ? 'bottom' : 'right',
-                        labels: {
-                            boxWidth: 12,
-                            padding: 12,
-                            font: {
-                                size: 12
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    </script>
 </body>
 </html>

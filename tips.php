@@ -14,6 +14,7 @@ $user = $userStmt->fetch();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tips - Smart Energy Tracker</title>
     <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/script.js"></script>
 </head>
 <body class="has-sidebar">
     <!-- Mobile Header -->
@@ -216,21 +217,5 @@ $user = $userStmt->fetch();
         </div>
     </main>
 
-    <script>
-        // Sidebar toggle
-        const sidebarToggle = document.getElementById('sidebarToggle');
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-
-        sidebarToggle.addEventListener('click', function() {
-            sidebar.classList.toggle('active');
-            sidebarOverlay.classList.toggle('active');
-        });
-
-        sidebarOverlay.addEventListener('click', function() {
-            sidebar.classList.remove('active');
-            sidebarOverlay.classList.remove('active');
-        });
-    </script>
 </body>
 </html>
