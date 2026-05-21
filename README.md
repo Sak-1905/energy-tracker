@@ -49,20 +49,23 @@ Energy Tracker is a PHP-based web application that allows users to log, monitor,
 
 ```
 energy-tracker/
-├── index.php          # Application entry point
-├── login.php          # Login page
-├── register.php       # Registration page
-├── dashboard.php      # Main dashboard
-├── add_data.php       # Data entry form
-├── reports.php        # Reports page
-├── logout.php         # Logout handler
-├── auth.php           # Authentication checks
-├── db.php             # Database connection
-├── database.sqlite    # SQLite database file
+├── index.php              # Application entry point
+├── login.php              # Login page
+├── register.php           # Registration page
+├── dashboard.php          # Main dashboard
+├── add_data.php           # Data entry form
+├── reports.php            # Energy reports and analytics
+├── tips.php               # Energy saving tips
+├── logout.php             # Logout handler
+├── auth.php               # Authentication check
+├── db.php                 # Database connection
+├── database.sqlite        # SQLite database file
 ├── assets/
-│   ├── style.css      # Styling
-│   └── script.js      # JavaScript functionality
-└── README.md          # This file
+│   ├── style.css          # CSS styling
+│   └── script.js          # JavaScript functionality
+├── image/
+│   └── (Screenshots)      # Application screenshots
+└── README.md              # This file
 ```
 
 ## Database
