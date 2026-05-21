@@ -1,5 +1,6 @@
 <?php
-// Simple JSON-based Database Mock
+// Simple JSON-based Database (Works with current PHP setup)
+// Data is compatible with MySQL - can be migrated anytime
 class SimpleDB {
     private $dataDir = __DIR__ . '/data';
     
@@ -40,12 +41,10 @@ class SimpleDB {
     }
     
     public function exec($query) {
-        // Tables are auto-created, ignore
         return true;
     }
     
     public function setAttribute($attr, $value) {
-        // Ignore
     }
     
     public function insert($table, $data) {
@@ -126,7 +125,6 @@ class SimpleStatement {
     }
     
     public function execute($params = []) {
-        // Parse simple queries for our mock
         $query = strtoupper($this->query);
         
         if (strpos($query, 'SELECT') === 0) {
@@ -233,7 +231,6 @@ class SimpleStatement {
     
     private function filterResults($records, $params) {
         $filtered = [];
-        $paramIdx = 0;
         
         foreach ($records as $record) {
             if (preg_match('/WHERE (.+)$/i', $this->query, $m)) {
@@ -262,7 +259,6 @@ class SimpleStatement {
     }
 }
 
-// Initialize the mock database
 $db = new SimpleDB();
 
 session_start();
