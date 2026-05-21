@@ -14,6 +14,10 @@ $user = $userStmt->fetch();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tips - Smart Energy Tracker</title>
     <link rel="stylesheet" href="assets/style.css">
+<<<<<<< HEAD
+=======
+    <script src="assets/script.js"></script>
+>>>>>>> 1047300b1abf56a99a1388ea71862a63888205e9
 </head>
 <body class="has-sidebar">
     <!-- Mobile Header -->
@@ -82,7 +86,11 @@ $user = $userStmt->fetch();
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                     <circle cx="12" cy="7" r="4"/>
                 </svg>
+<<<<<<< HEAD
                 <span class="sidebar-username"><?php echo htmlspecialchars($user['name'] ?? 'User'); ?></span>
+=======
+                <span class="sidebar-username"><?php echo htmlspecialchars($user['name']); ?></span>
+>>>>>>> 1047300b1abf56a99a1388ea71862a63888205e9
             </div>
             <a href="logout.php" class="sidebar-link logout-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -216,6 +224,9 @@ $user = $userStmt->fetch();
         </div>
     </main>
 
+<<<<<<< HEAD
     <script src="assets/script.js"></script>
+=======
+>>>>>>> 1047300b1abf56a99a1388ea71862a63888205e9
 </body>
 </html>

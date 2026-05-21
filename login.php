@@ -26,6 +26,10 @@ $isLoggedIn = isset($_SESSION['user_id']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Smart Energy Tracker</title>
     <link rel="stylesheet" href="assets/style.css">
+<<<<<<< HEAD
+=======
+    <script src="assets/script.js"></script>
+>>>>>>> 1047300b1abf56a99a1388ea71862a63888205e9
 </head>
 <body>
     <!-- Navbar -->
@@ -85,6 +89,7 @@ $isLoggedIn = isset($_SESSION['user_id']);
         </div>
     </div>
 
+<<<<<<< HEAD
     <script>
         const navbarToggle = document.getElementById('navbarToggle');
         const mobileMenu = document.getElementById('mobileMenu');
@@ -92,5 +97,7 @@ $isLoggedIn = isset($_SESSION['user_id']);
             mobileMenu.classList.toggle('active');
         });
     </script>
+=======
+>>>>>>> 1047300b1abf56a99a1388ea71862a63888205e9
 </body>
 </html>
